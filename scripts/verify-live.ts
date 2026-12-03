@@ -266,8 +266,11 @@ async function main(): Promise<void> {
     sumTotal === BigInt(expected.totalScheduled),
     `live ${fmt(sumTotal)}`,
   );
+  // Label is derived from the file so it can't go stale again when a
+  // schedule claims (the hardcoded 178,046.197089 label was wrong after
+  // the 28 Nov live-demo claim, even though the check itself passed).
   check(
-    "sum of claimed amounts is 178,046.197089 QVEST",
+    `sum of claimed amounts is ${fmt(BigInt(expected.totalClaimed))}`,
     sumClaimed === BigInt(expected.totalClaimed),
     `live ${fmt(sumClaimed)}`,
   );
