@@ -314,7 +314,15 @@ async function main(): Promise<void> {
       liveDemoDiff >= 0n && liveDemoDiff <= liveDemoTolerance,
       `claimable ${fmt(liveDemoLive.claimable)}, vested - claimed ${fmt(liveDemoLive.vested - liveDemoLive.claimed)}, diff ${fmt(liveDemoDiff)}, tolerance ${fmt(liveDemoTolerance)}`,
     );
-    check("live-demo claimed is 0", liveDemoLive.claimed === 0n, `live ${fmt(liveDemoLive.claimed)}`);
+    // Live-demo claimed once post-cliff (28 Nov 2026, 9,751.523919 QVEST),
+    // so the old "claimed is 0" assertion no longer applies. Mirror the
+    // drill pattern: relations only — claimed is strictly between 0 and
+    // total (partially claimed), and stays valid if it claims again.
+    check(
+      "live-demo is partially claimed (0 < claimed < total)",
+      liveDemoLive.claimed > 0n && liveDemoLive.claimed < liveDemoLive.total,
+      `live ${fmt(liveDemoLive.claimed)}`,
+    );
   }
   const drill = liveByLabel.get("drill");
   const drillRow = expected.schedules.find((s) => s.label === "drill");
@@ -384,9 +392,12 @@ async function main(): Promise<void> {
     receipt.from.toLowerCase() === precliff.beneficiary.toLowerCase(),
     `live from=${receipt.from}`,
   );
+  // The pre-cliff record is historical (claimed 0 at the 19 Nov rejection);
+  // live claimed can only grow from there, so the relation is >=, not ==.
+  // The receipt checks above still validate the rejection evidence itself.
   check(
-    "pre-cliff record's claimed amount (0) matches the live schedule",
-    BigInt(precliff.schedule.claimed) === (liveDemoLive?.claimed ?? -1n),
+    "live-demo claimed is at least the pre-cliff record's claimed amount",
+    (liveDemoLive?.claimed ?? -1n) >= BigInt(precliff.schedule.claimed),
     `record ${precliff.schedule.claimed}, live ${liveDemoLive?.claimed}`,
   );
 
