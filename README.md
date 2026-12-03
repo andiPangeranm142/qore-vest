@@ -102,7 +102,8 @@ units). The video claim is the one shown in
 
 A fourth schedule (50,000 QVEST, 7-day cliff, 30-day duration, created
 16 Nov 2026 via `scripts/live-schedule.ts`) is past its cliff since
-23 Nov 2026 04:31 WIB and now vests linearly, claimed still 0, so the
+23 Nov 2026 04:31 WIB and now vests linearly; it was claimed once post-cliff on
+28 Nov 2026 (9,751.523919 QVEST) and keeps vesting the remainder, so the
 demo keeps showing live vesting funds through judging. On 19 Nov 2026
 — four days before the cliff ended (23 Nov 2026, 04:31 WIB) — the
 beneficiary attempted a claim; it reverted on chain with `nothing
@@ -125,9 +126,9 @@ QVEST** (60,000 − 3,046.197089 − 9,751.523919); the live-demo schedule
 was claimed once post-cliff on 28 Nov 2026 (9,751.523919 QVEST) and
 keeps vesting the remainder.
 
-## Live state (verified 28 Nov 2026)
+## Live state (verified 3 Dec 2026)
 
-Read from the Diana testnet at block 10598414 (23 Nov 2026 13:12 WIB).
+Read from the Diana testnet at block 11194750 (3 Dec 2026 15:03 WIB).
 Reproduce it any time, read-only and without keys, with
 `npm run verify-live`, which compares the live chain against
 [`deployments/schedules.json`](deployments/schedules.json) and prints
@@ -140,7 +141,7 @@ allowance invariant, and the pre-cliff rejection receipt).
 | 0 | deployer | 100,000 | 100,000 | 60s | 600s | fully claimed |
 | 1 | second | 50,000 | 50,000 | — | 300s | fully claimed |
 | 2 | video | 25,000 | 25,000 | — | 300s | fully claimed |
-| 3 | live-demo | 50,000 | 0 | 7d | 30d | past cliff; vesting, claimed 0 |
+| 3 | live-demo | 50,000 | 9,751.523919 | 7d | 30d | past cliff; vesting, partially claimed |
 | 4 | drill | 10,000 | 3,046.197089 | — | 7d | partially claimed |
 
 Totals: scheduled 235,000 QVEST; claimed 187,797.721008 QVEST;
@@ -152,7 +153,8 @@ supply 1,000,000 QVEST. Both reconciliations hold:
 The drill schedule is fully vested (since 23 Nov 2026 04:51 WIB); its
 claimable amount (vested minus claimed) stays until claimed. The
 live-demo schedule's cliff ended 23 Nov 2026 04:31 WIB and it now vests
-linearly over its 30-day duration from the cliff; claimed is still 0.
+linearly over its 30-day duration from the cliff; claimed
+9,751.523919 QVEST on 28 Nov 2026.
 The figures above are as of the verification block. If either schedule
 is claimed, refresh `deployments/schedules.json` and this table from
 the chain — `verify-live` fails until they match the live state again.

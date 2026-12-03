@@ -1,11 +1,11 @@
 {
   "chainId": 9800,
   "contract": "0x67e4862c388a5ead666f5ac340fe9ef2fc1f8f68",
-  "contractBalance": "821953802911",
+  "contractBalance": "812202278992",
   "contractNativeAddress": "qor1vljgvtpc3f026en0ttp5pl577t7plrmgce7vdj",
   "nativeTarget": "qor14hj2tavq8fpesdwxxcu44rty3hh90vhujrvcmstl4zr3txmfvw9s93uuqt",
   "network": "qorechain-diana",
-  "note": "Expected live state, read from the Diana testnet at the block above. scripts/verify-live.ts compares the live chain against this file; the README's live-state table mirrors it. Update this file (and the README) only to values read from the chain. The drill schedule's claimed amount grows if the drill beneficiary claims again. The live-demo schedule's cliff ended 2026-11-22T21:31:58Z (23 Nov 2026 04:31 WIB) \u2014 it is now claimable and vests linearly over its 30-day duration from the cliff; its claimed amount is still 0. After any new claim this file must be refreshed from the chain.",
+  "note": "Expected live state, read from the Diana testnet at the block above. scripts/verify-live.ts compares the live chain against this file; the README's live-state table mirrors it. Update this file (and the README) only to values read from the chain. The drill schedule's claimed amount grows if the drill beneficiary claims again. The live-demo schedule's cliff ended 2026-11-22T21:31:58Z (23 Nov 2026 04:31 WIB) \u2014 it is now claimable and vests linearly over its 30-day duration from the cliff; it was claimed once post-cliff on 28 Nov 2026 (9,751.523919 QVEST) and keeps vesting the remainder. After any new claim this file must be refreshed from the chain.",
   "schedules": [
     {
       "beneficiary": "0x1F6A09E6aC96a2Ae802828B19d31B0284b841B9d",
@@ -43,7 +43,7 @@
     {
       "beneficiary": "0x0A9F2F8fAc9E286D140f9C115D8C4DD28904507b",
       "beneficiaryNative": "qor1p20jlravnc5x69q0nsg4mrzd62ysg5rms7yflt",
-      "claimed": "0",
+      "claimed": "9751523919",
       "cliff": 604800,
       "duration": 2592000,
       "index": 3,
@@ -63,10 +63,10 @@
       "total": "10000000000"
     }
   ],
-  "totalClaimed": "178046197089",
-  "totalLocked": "56953802911",
+  "totalClaimed": "187797721008",
+  "totalLocked": "47202278992",
   "totalScheduled": "235000000000",
   "totalSupply": "1000000000000",
-  "verifiedAt": "2026-11-23T06:12:12Z",
-  "verifiedAtBlock": 10598414
+  "verifiedAt": "2026-12-03T08:03:55Z",
+  "verifiedAtBlock": 11194750
 }
